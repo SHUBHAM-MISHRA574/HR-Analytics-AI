@@ -19,6 +19,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/employees', employeeRoutes);
 app.use('/api/ai', aiRoutes);
 
+// Default route
+app.get('/', (req, res) => {
+  res.send('HR Analytics AI Backend API is running...');
+});
+
 // Error Handling Middleware
 app.use((err, req, res, next) => {
   const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
